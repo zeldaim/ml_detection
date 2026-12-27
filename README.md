@@ -1,5 +1,7 @@
 # ml_detection — 룰이 놓친 이상행위를 ML로 탐지 (웹·DB 2계층)
 
+[![ci](https://github.com/zeldaim/ml_detection/actions/workflows/ci.yml/badge.svg)](https://github.com/zeldaim/ml_detection/actions/workflows/ci.yml)
+
 > **방화벽·룰이 못 거르는 앱/DB 계층 이상행위(BOLA·SQLi·느린 공격)를, 비지도 ML(IF·LOF·Autoencoder)이 *발견*하고 지도 ML(RandomForest)이 *종류를 분류*하는 2계층 탐지.**
 > 데이터센터 인텔리전트 보안 엔지니어 과정 프로젝트 · PHP/MySQL 쇼핑몰 API 시나리오 · scikit-learn only(딥러닝 라이브러리 불필요).
 
@@ -109,6 +111,8 @@ The rest of this README is in Korean.
 9. "ML 이 룰보다 나은가"를 직접 비교 → 느린 BOLA 는 빈도 룰이 놓치고 LOF 가 잡지만, 임계값 룰 한 줄이 오탐 0 으로 같은 일을 함 → `docs/37`
 
 ## 빠른 재현 (외부 데이터 없이, 명령 한 줄)
+
+CI(`.github/workflows/ci.yml`)는 push 마다 Python 3.15 · `requirements.txt` 고정 버전으로 `verification/verify.sh` 를 돌려 `FAIL=0` 이 아니면 실패한다. 비밀값 검사(gitleaks)도 같이 돈다.
 
 ```bash
 pip install -r requirements.txt
